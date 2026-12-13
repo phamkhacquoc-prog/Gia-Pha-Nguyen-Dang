@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gia phả Phái Nhì – Tộc Nguyễn Đăng</title>
+<meta name="description" content="Sơ đồ cây gia phả của một dòng họ, xem theo từng đời với các ô tên nối bằng đường đỏ. Bấm vào một người để xem chi tiết, sửa thông tin, thêm con hoặc thêm anh chị em. Có ô tìm tên, phóng to thu nhỏ. Giống một family tree hay phả đồ truyền thống nền vàng đỏ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff6cf,#2a0d0a);--panel:light-dark(#ffffff,#3a1512);--ink:light-dark(#3b0d0a,#fbe9c8);--mute:light-dark(#7a5a3a,#d9b99a);--red:#d7191f;--line:light-dark(#d7191f,#ff5b4f);--gold:#ffd400}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",Arial,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:2px solid var(--red);background:var(--panel);color:var(--ink);padding:0 14px;font-weight:600}
+button.pri{background:var(--red);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--red);color:#fff;text-align:center;padding:16px 16px 12px;border-bottom:6px double var(--gold)}
+header h1{margin:0;font-size:clamp(26px,5vw,44px);line-height:1.05;font-weight:800;color:var(--gold)}
+header p{margin:4px 0 0;font-size:15px;opacity:.95}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid color-mix(in srgb,var(--red) 30%,transparent)}
+.bar input{flex:1 1 180px;min-height:44px;border-radius:10px;border:2px solid color-mix(in srgb,var(--red) 50%,transparent);padding:0 12px;background:var(--panel);color:var(--ink)}
+.bar .z{width:44px;padding:0}
+#pw:not([hidden]){display:flex}
+#status{font-size:13px;color:var(--mute);padding:4px 16px 0}
+</style>
+<header>
+<h1>PHÁI NHÌ – TỘC NGUYỄN ĐĂNG</h1>
+<p id="sum">Sơ đồ gia phả · đang tải…</p>
+</header>
+<div class="bar">
+<input id="q" type="search" placeholder="Tìm tên, ví dụ: Đăng Minh" aria-label="Tìm tên">
+<button class="z" id="zo" aria-label="Thu nhỏ">−</button>
+<button class="z" id="zi" aria-label="Phóng to">+</button>
+<button id="zf">Vừa màn hình</button>
+<button id="b-add" class="pri">+ Thêm người</button>
+<button id="b-edit">✎ Chỉnh sửa</button>
+</div>
+<form id="pw" hidden style="gap:8px;flex-wrap:wrap;padding:0 16px 8px"><input id="pw-i" type="password" placeholder="Mật khẩu chỉnh sửa" autocomplete="current-password" style="flex:1 1 180px;min-height:44px;border-radius:10px;border:2px solid var(--red);padding:0 12px;background:var(--panel);color:var(--ink)"><button class="pri" type="submit">Mở khóa</button></form>
+<div id="status"></div>
+
+<style>
+#wrap{overflow:auto;height:calc(100vh - 190px);min-height:420px;padding:12px 8px 40px;-webkit-overflow-scrolling:touch}
+#tree{margin:0 auto}
+#tree{position:relative}
+#tree svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.gl{position:absolute;left:0;width:64px;font-weight:800;font-size:14px;color:#1f4e9f;text-align:left}
+:root[data-theme=dark] .gl{color:#ffd400}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .gl{color:#ffd400}}
+.n{position:absolute;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;border:2px solid;font-weight:800;font-size:13px;letter-spacing:.02em;padding:6px 8px;min-height:36px;cursor:pointer;white-space:nowrap;border-radius:3px}
+.n.v{writing-mode:vertical-rl;transform:rotate(180deg);padding:6px 2px}
+.n small{display:block;font-weight:600;font-size:11px;opacity:.85}
+.g11{background:#e31e24;color:#ffe600;border-color:#a50f14;font-size:16px}
+.g12{background:#fff200;color:#1f4e9f;border-color:#e31e24}
+.g13{background:#f07f22;color:#fff;border-color:#1fa84f}
+.g14{background:#fff;color:#1f4e9f;border-color:#1f4e9f}
+.g15{background:#fff200;color:#1f4e9f;border-color:#1f4e9f}
+.g16{background:#e31e24;color:#fff;border-color:#fff}
+.g17{background:#29abe2;color:#fff;border-color:#fff}
+.g18,.g19,.g20{background:#7b2cbf;color:#fff;border-color:#fff}
+.n.hit{outline:4px solid #00c853;outline-offset:2px}
+.n.sel{outline:4px solid var(--gold);outline-offset:2px}
+.n.f{opacity:.92}
+.n.f::after{content:"";position:absolute;inset:auto 3px 3px auto;width:6px;height:6px;border-radius:50%;background:#ff4fa3}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:13px;color:var(--mute);padding:6px 16px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:1px solid #0003}
+.empty{text-align:center;padding:40px 16px}
+</style>
+<div class="legend" id="legend"></div>
+<div id="wrap"><div id="tree" class="tree"></div></div>
+
+<style>
+#sheet{position:fixed;z-index:20;right:0;top:0;bottom:0;width:min(420px,100%);background:var(--panel);color:var(--ink);box-shadow:-8px 0 30px #0005;transform:translateX(105%);transition:transform .2s;display:flex;flex-direction:column;border-left:6px solid var(--red)}
+#sheet.on{transform:none}
+#sheet .hd{display:flex;align-items:center;gap:8px;padding:14px 16px;background:var(--red);color:#fff}
+#sheet .hd h2{margin:0;font-size:20px;flex:1;line-height:1.2}
+#sheet .hd button{border-color:#fff;background:transparent;color:#fff;width:44px;padding:0}
+#sheet .bd{overflow:auto;padding:14px 16px 24px;flex:1}
+#sheet label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:10px 0 4px}
+#sheet input,#sheet select,#sheet textarea{width:100%;min-height:44px;border-radius:8px;border:1.5px solid color-mix(in srgb,var(--ink) 30%,transparent);padding:8px 10px;background:var(--bg);color:var(--ink)}
+#sheet textarea{min-height:70px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.acts button{flex:1 1 140px}
+.meta{font-size:14px;color:var(--mute);margin:0 0 4px}
+.kids{font-size:14px;margin:6px 0 0}
+.del{border-color:#888;color:var(--mute)}
+.del.arm{background:#8b0000;color:#fff;border-color:#8b0000}
+.msg{font-size:14px;margin-top:10px;min-height:20px;color:var(--mute)}
+@media (max-width:600px){#sheet{top:auto;height:82vh;width:100%;border-left:0;border-top:6px solid var(--red);border-radius:16px 16px 0 0;transform:translateY(105%)}#sheet.on{transform:none}}
+</style>
+<aside id="sheet" aria-hidden="true">
+<div class="hd"><h2 id="sh-t">Thông tin</h2><button id="sh-x" aria-label="Đóng">✕</button></div>
+<div class="bd">
+<p class="meta" id="sh-m"></p>
+<form id="f">
+<label for="f-par">Cha (người mới là con của ai)</label><select id="f-par"></select>
+<label for="f-name">Họ và tên</label><input id="f-name" required>
+<div class="row2">
+<div><label for="f-sex">Giới tính</label><select id="f-sex"><option>Nam</option><option>Nữ</option></select></div>
+<div><label for="f-ord">Thứ tự trong nhà</label><input id="f-ord" type="number" min="1" inputmode="numeric"></div>
+</div>
+<div class="row2">
+<div><label for="f-born">Năm sinh</label><input id="f-born" inputmode="numeric"></div>
+<div><label for="f-died">Năm mất / Ngày giỗ</label><input id="f-died"></div>
+</div>
+<label for="f-sp">Vợ / Chồng</label><input id="f-sp">
+<label for="f-note">Ghi chú</label><textarea id="f-note"></textarea>
+<div class="acts"><button class="pri" type="submit" id="b-save">Lưu</button></div>
+</form>
+<p class="kids" id="sh-k"></p>
+<div class="acts">
+<button id="b-kid">+ Thêm con</button>
+<button id="b-sib">+ Thêm anh/chị/em</button>
+<button id="b-del" class="del">Xóa người này</button>
+</div>
+<p class="msg" id="sh-msg" role="status"></p>
+</div>
+</aside>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const COL={11:"#e31e24",12:"#fff200",13:"#f07f22",14:"#ffffff",15:"#fff200",16:"#e31e24",17:"#29abe2",18:"#7b2cbf"};
+let P={},db=null,canEdit=false,sel=null,zoom=1,adding=null;
+const short=n=>String(n||"").replace(/^Nguyễn\s+/i,"").toUpperCase();
+const kidsOf=id=>Object.values(P).filter(p=>(p.parent||"")===id).sort((a,b)=>(a.order||0)-(b.order||0)||String(a.name).localeCompare(b.name));
+const roots=()=>Object.values(P).filter(p=>!p.parent||!P[p.parent]).sort((a,b)=>(a.order||0)-(b.order||0));
+
+const LM=74,BW=124,BH=40,CW=34,VH=132,GAP=22,VG=54;
+function render(){
+  const all=Object.values(P),r=roots();
+  const gens=[...new Set(all.map(p=>+p.gen))].sort((a,b)=>a-b);
+  $("#sum").textContent=all.length?`${all.length} người · ${gens.length} đời (Đời ${gens[0]} – Đời ${gens[gens.length-1]}) · ${all.filter(p=>p.sex==="Nam").length} nam, ${all.filter(p=>p.sex==="Nữ").length} nữ`:"Sơ đồ gia phả";
+  $("#legend").innerHTML=gens.map(g=>`<span><i style="background:${COL[Math.min(g,18)]}"></i>Đời ${g}</span>`).join("")+'<span><i style="background:#ff4fa3;border-radius:50%"></i>Nữ</span>';
+  if(!r.length){$("#tree").style.width="";$("#tree").style.height="";$("#tree").innerHTML=`<div class="empty"><p>Chưa có dữ liệu.</p>${canEdit?'<button class="pri" id="b-root">+ Thêm thủy tổ</button>':""}</div>`;if(canEdit)$("#b-root").onclick=()=>openAdd(null,11);return}
+  // layout
+  const L={};const rowY={};let y=0;
+  const horiz=g=>g<=13;
+  gens.forEach(g=>{rowY[g]=y;y+=(horiz(g)?BH:VH)+VG});
+  const rowsFam=[[],[]];const allF=[];
+  const bw=f=>{const h=horiz(+f.kids[0].gen);return f.kids.length*(h?BW+10:CW)-(h?10:0)};
+  const cf=f=>f.kids.filter(k=>kidsOf(k.id).length).map(k=>({parent:k,kids:kidsOf(k.id)}));
+  const memo=new Map();
+  const span=f=>{const key=f.parent?f.parent.id:"_";if(memo.has(key))return memo.get(key);const c=cf(f);const cw=c.reduce((s,x)=>s+span(x),0)+GAP*Math.max(0,c.length-1);const v=Math.max(bw(f),cw);memo.set(key,v);return v};
+  const place=(f,x0)=>{
+    const w=bw(f),c=cf(f),cw=c.reduce((s,x)=>s+span(x),0)+GAP*Math.max(0,c.length-1),tot=Math.max(w,cw);
+    const h=horiz(+f.kids[0].gen);const left=x0+(tot-w)/2;
+    f.kids.forEach((k,i)=>{L[k.id]={x:left+i*(h?BW+10:CW),y:rowY[+k.gen],w:h?BW:CW,h:h?BH:VH}});
+    allF.push({...f,left,w});
+    let cx=x0+(tot-cw)/2;c.forEach(x=>{place(x,cx);cx+=span(x)+GAP});
+  };
+  place({parent:null,kids:r},0);rowsFam[1]=allF.filter(f=>f.parent);
+  const minX=Math.min(...Object.values(L).map(o=>o.x)),maxX=Math.max(...Object.values(L).map(o=>o.x+o.w)),maxY=Math.max(...Object.values(L).map(o=>o.y+o.h));
+  const dx=LM-minX;Object.values(L).forEach(o=>o.x+=dx);
+  const W=maxX-minX+LM+20,H=maxY+20;
+  let lines="";
+  rowsFam.slice(1).forEach(row=>row.forEach((f,i)=>{if(!L[f.parent.id])return;
+    const pp=L[f.parent.id];const px=pp.x+pp.w/2,py=pp.y+pp.h;const left=f.left+dx;
+    const ty=L[f.kids[0].id].y;let tx=Math.min(Math.max(px,left+12),left+f.w-12);if(f.w<60)tx=left+f.w/2;
+    const my=py+(ty-py)/2-6+(i%2)*10;
+    if(horiz(+f.kids[0].gen)&&f.kids.length>1){const xs=f.kids.map(k=>L[k.id].x+L[k.id].w/2);
+      lines+=`<path d="M${px} ${py}V${my}M${Math.min(px,...xs)} ${my}H${Math.max(px,...xs)}" fill="none" stroke="var(--line)" stroke-width="2.5"/>`+xs.map(x=>`<path d="M${x} ${my}V${ty-7}" stroke="var(--line)" stroke-width="2.5"/><path d="M${x-5} ${ty-8}L${x+5} ${ty-8}L${x} ${ty}Z" fill="var(--line)"/>`).join("");return}
+    lines+=`<path d="M${px} ${py}V${my}H${tx}V${ty-7}" fill="none" stroke="var(--line)" stroke-width="2.5"/><path d="M${tx-5} ${ty-8}L${tx+5} ${ty-8}L${tx} ${ty}Z" fill="var(--line)"/>`;
+  }));
+  const labels=gens.map(g=>`<div class="gl" style="top:${rowY[g]+((horiz(g)?BH:VH)/2-10)}px">ĐỜI ${g}</div>`).join("");
+  const nodes=all.filter(p=>L[p.id]).map(p=>{const o=L[p.id],g=Math.min(+p.gen||11,20),v=!horiz(+p.gen);
+    const extra=!v&&(p.born||p.died)?`<small>${esc([p.born,p.died].filter(Boolean).join(" – "))}</small>`:"";
+    return `<span class="n g${g}${v?" v":""}${p.sex==="Nữ"?" f":""}${sel===p.id?" sel":""}" data-id="${esc(p.id)}" tabindex="0" role="button" style="left:${o.x}px;top:${o.y}px;width:${o.w}px;height:${o.h}px">${esc(short(p.name))}${extra}</span>`}).join("");
+  $("#tree").style.width=W+"px";$("#tree").style.height=H+"px";
+  $("#tree").innerHTML=`<svg width="${W}" height="${H}">${lines}</svg>${labels}${nodes}`;
+  search();
+}
+function applyZoom(){$("#tree").style.zoom=zoom}
+$("#zi").onclick=()=>{zoom=Math.min(2,zoom*1.2);applyZoom()};
+$("#zo").onclick=()=>{zoom=Math.max(.25,zoom/1.2);applyZoom()};
+$("#zf").onclick=()=>{const w=parseFloat($("#tree").style.width)||1000;zoom=Math.max(.25,Math.min(1,($("#wrap").clientWidth-24)/w));applyZoom();$("#wrap").scrollLeft=0};
+
+function search(){
+  const q=$("#q").value.trim().toLowerCase();
+  let first=null;
+  document.querySelectorAll(".n").forEach(el=>{const p=P[el.dataset.id];const hit=q&&p&&String(p.name).toLowerCase().includes(q);el.classList.toggle("hit",!!hit);if(hit&&!first)first=el});
+  return first;
+}
+$("#q").addEventListener("input",()=>{const f=search();if(f)f.scrollIntoView({block:"center",inline:"center",behavior:"smooth"})});
+
+$("#tree").addEventListener("click",e=>{const n=e.target.closest(".n");if(n)openP(n.dataset.id)});
+$("#tree").addEventListener("keydown",e=>{if(e.key==="Enter"){const n=e.target.closest(".n");if(n)openP(n.dataset.id)}});
+
+function parentOptions(gen,cur){
+  const all=gen==null;
+  const opts=Object.values(P).filter(p=>all||+p.gen===gen-1).sort((a,b)=>(+a.gen-+b.gen)||String(a.name).localeCompare(b.name,"vi"));
+  const lab=p=>{const f=P[p.parent];return (all?`Đời ${p.gen} – `:"")+p.name+(f?` (con ông ${f.name.replace(/^Nguyễn\s+/,"")})`:"")};
+  return (all?'<option value="" disabled'+(cur?"":" selected")+'>— Chọn cha của người mới —</option>':(gen<=11?'<option value="">(Thủy tổ – không có cha)</option>':""))+opts.map(p=>`<option value="${esc(p.id)}"${p.id===cur?" selected":""}>${esc(lab(p))}</option>`).join("");
+}
+function lock(){$("#b-save").hidden=!canEdit;$("#b-del").hidden=!canEdit||!!adding;["#b-kid","#b-sib"].forEach(x=>$(x).style.display=canEdit?"":"none");["#f-name","#f-sex","#f-ord","#f-born","#f-died","#f-sp","#f-par","#f-note","#b-save","#b-kid","#b-sib","#b-del"].forEach(s=>$(s).disabled=!canEdit)}
+function show(){$("#sheet").classList.add("on");$("#sheet").setAttribute("aria-hidden","false");lock();$("#b-del").classList.remove("arm");$("#b-del").textContent="Xóa người này"}
+function openP(id){
+  const p=P[id];if(!p)return;sel=id;adding=null;
+  $("#sh-t").textContent=p.name;
+  const par=P[p.parent];
+  $("#sh-m").textContent=`Đời ${p.gen}${par?" · con của "+par.name:""}`;
+  $("#f-name").value=p.name||"";$("#f-sex").value=p.sex||"Nam";$("#f-ord").value=p.order||"";
+  $("#f-born").value=p.born||"";$("#f-died").value=p.died||"";$("#f-sp").value=p.spouse||"";$("#f-note").value=p.note||"";
+  $("#f-par").innerHTML=parentOptions(+p.gen,p.parent||"");
+  const ks=kidsOf(id);$("#sh-k").textContent=ks.length?`Con (${ks.length}): `+ks.map(k=>k.name.replace(/^Nguyễn\s+/,"")).join(", "):"Chưa có con trong sơ đồ.";
+  $("#b-kid").hidden=$("#b-sib").hidden=$("#b-del").hidden=false;
+  $("#sh-msg").textContent=canEdit?"":"Chế độ chỉ xem. Bấm “Chỉnh sửa” ở thanh trên để thêm hoặc sửa.";
+  show();
+  document.querySelectorAll(".n.sel").forEach(x=>x.classList.remove("sel"));
+  const el=document.querySelector(`.n[data-id="${CSS.escape(id)}"]`);if(el)el.classList.add("sel");
+}
+function openAdd(parentId,gen,free){
+  adding={parent:parentId||"",gen,free:!!free};sel=null;
+  $("#sh-t").textContent=free?"Thêm người vào gia phả":parentId?"Thêm con cho "+P[parentId].name:"Thêm người";
+  $("#sh-m").textContent=free?"Chọn cha trước, đời sẽ tự tính.":"Đời "+gen;
+  ["#f-name","#f-born","#f-died","#f-sp","#f-note"].forEach(s=>$(s).value="");
+  $("#f-name").value="Nguyễn Đăng ";$("#f-sex").value="Nam";
+  $("#f-ord").value=(parentId?kidsOf(parentId).length:roots().length)+1;
+  $("#f-par").innerHTML=parentOptions(free?null:gen,parentId||"");
+  $("#sh-k").textContent="";$("#b-kid").hidden=$("#b-sib").hidden=$("#b-del").hidden=true;
+  $("#sh-msg").textContent="Nhập thông tin rồi bấm Lưu.";
+  show();if(free)$("#f-par").focus();else $("#f-name").focus();
+}
+$("#f-par").addEventListener("change",()=>{if(!adding)return;const f=P[$("#f-par").value];if(f){$("#sh-m").textContent=`Đời ${+f.gen+1} · con của ${f.name}`;$("#f-ord").value=kidsOf(f.id).length+1}});
+let wantAdd="";$("#b-add").onclick=()=>{if(!canEdit){wantAdd="thêm người";$("#pw").hidden=false;$("#pw-i").focus();$("#status").textContent="Nhập mật khẩu chỉnh sửa để thêm người.";return}openAdd(null,11,true)};
+$("#f-sex").addEventListener("change",()=>{const v=$("#f-name").value;if($("#f-sex").value==="Nữ")$("#f-name").value=v.replace(/^Nguyễn Đăng\b/,"Nguyễn Thị");else $("#f-name").value=v.replace(/^Nguyễn Thị\b/,"Nguyễn Đăng")});
+$("#sh-x").onclick=()=>{$("#sheet").classList.remove("on");$("#sheet").setAttribute("aria-hidden","true");sel=null;document.querySelectorAll(".n.sel").forEach(x=>x.classList.remove("sel"))};
+$("#b-kid").onclick=()=>{const p=P[sel];if(p)openAdd(p.id,+p.gen+1)};
+$("#b-sib").onclick=()=>{const p=P[sel];if(p)openAdd(p.parent||null,+p.gen)};
+$("#b-del").onclick=async()=>{
+  const p=P[sel];if(!p||!db)return;
+  if(kidsOf(p.id).length){$("#sh-msg").textContent="Người này còn con trong sơ đồ. Hãy xóa hoặc chuyển các con trước.";return}
+  const b=$("#b-del");if(!b.classList.contains("arm")){b.classList.add("arm");b.textContent="Bấm lần nữa để xóa";return}
+  try{await db.doc("people/"+p.id).delete();$("#sh-x").click()}catch(e){$("#sh-msg").textContent="Không xóa được: "+(e.message||e)}
+};
+$("#f").addEventListener("submit",async e=>{
+  e.preventDefault();if(!db||!canEdit)return;
+  const name=$("#f-name").value.trim().replace(/\s+/g," ");if(!name)return;
+  const parent=$("#f-par").value||"";
+  if(adding&&adding.free&&!parent){$("#sh-msg").textContent="Hãy chọn cha của người mới.";$("#f-par").focus();return}
+  const base=adding||P[sel];if(!base)return;
+  const gen=parent&&P[parent]?+P[parent].gen+1:+(base.gen||11);
+  const rec={name,sex:$("#f-sex").value,order:+$("#f-ord").value||1,born:$("#f-born").value.trim(),died:$("#f-died").value.trim(),spouse:$("#f-sp").value.trim(),note:$("#f-note").value.trim(),parent,gen};
+  const id=adding?"p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6):sel;
+  $("#b-save").disabled=true;$("#sh-msg").textContent="Đang lưu…";
+  try{
+    await db.doc("people/"+id).set(rec);
+    P[id]={...rec,id};
+    if(!adding&&gen!==+base.gen){const fix=(pid,g)=>{kidsOf(pid).forEach(k=>{if(+k.gen!==g+1){db.doc("people/"+k.id).update({gen:g+1});k.gen=g+1}fix(k.id,g+1)})};fix(id,gen)}
+    render();openP(id);$("#sh-msg").textContent="Đã lưu.";
+    const el=document.querySelector(`.n[data-id="${CSS.escape(id)}"]`);if(el)el.scrollIntoView({block:"center",inline:"center",behavior:"smooth"});
+  }catch(err){$("#sh-msg").textContent="Không lưu được: "+(err.message||err)}
+  $("#b-save").disabled=false;
+});
+
+const API="/api/people";let PASS="";try{PASS=localStorage.getItem("gp-pass")||""}catch(e){}
+async function post(body){const r=await fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({...body,password:PASS})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||("Lỗi "+r.status));return j}
+db={doc:path=>{const id=path.split("/")[1];return{set:data=>post({action:"save",id,data}),update:async patch=>post({action:"save",id,data:{...P[id],...patch}}),delete:()=>post({action:"delete",id})}}};
+function setEdit(on){canEdit=on;$("#b-edit").textContent=on?"✓ Đang chỉnh sửa":"✎ Chỉnh sửa";$("#status").textContent=on?"Bấm vào một tên để sửa, thêm con hoặc thêm anh/chị/em.":"Bấm vào một tên để xem thông tin. Muốn thêm hoặc sửa, bấm “Chỉnh sửa” và nhập mật khẩu.";if($("#sheet").classList.contains("on"))lock();render()}
+$("#b-edit").onclick=()=>{if(canEdit){PASS="";try{localStorage.removeItem("gp-pass")}catch(e){}setEdit(false);return}$("#pw").hidden=!$("#pw").hidden;if(!$("#pw").hidden)$("#pw-i").focus()};
+$("#pw").addEventListener("submit",async e=>{e.preventDefault();PASS=$("#pw-i").value;try{await post({action:"check"});try{localStorage.setItem("gp-pass",PASS)}catch(e){}$("#pw").hidden=true;$("#pw-i").value="";setEdit(true);if(/thêm người/.test(wantAdd))openAdd(null,11,true);wantAdd=""}catch(err){PASS="";$("#status").textContent=err.message}});
+async function load(firstTime){
+  try{const r=await fetch(API,{cache:"no-store"});if(!r.ok)throw new Error("Lỗi "+r.status);const d=await r.json();const n={};for(const id in d)n[id]={...d[id],id};P=n;
+    render();if(firstTime){setTimeout(()=>{$("#zf").click();if(zoom<.6){zoom=.6;applyZoom();const r=document.querySelector(".n.g11");if(r)r.scrollIntoView({block:"nearest",inline:"center"})}},50)}
+    if(sel&&P[sel]&&!$("#sheet").contains(document.activeElement))openP(sel);
+  }catch(err){$("#status").textContent="Không tải được dữ liệu: "+err.message+". Hãy tải lại trang."}
+}
+$("#status").textContent="Đang tải dữ liệu…";
+(async()=>{await load(true);if(PASS){try{await post({action:"check"});setEdit(true)}catch(e){PASS="";setEdit(false)}}else setEdit(false)})();
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")load(false)});
+}
+</script>
+</body>
+</html>
